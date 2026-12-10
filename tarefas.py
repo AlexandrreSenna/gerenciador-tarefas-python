@@ -1,26 +1,52 @@
-tarefas = []
+tarefas = [{'titulo': 'Estudar', 'concluida': False}]#lista criada
 
-while True:
-    print('\n1 - Adicionar tarefa ')
+while True:#laço de repetição para controle das tarefas
+    print('\n1 - Adicionar tarefa ') #escolha de opções
     print('2 - Listar tarefas ')
+    print('3 - Concluir tarefa ')
     print('0 - Sair')
-    opcao = input('Escolha: ')
+    opcao = input('Escolha: ')#declaração da variavel opcao para seguir com o programa
 
-    if opcao == '1':
-        titulo = input('Título da tarefa: ')
-        tarefas.append({'titulo': titulo, 'concluída': True})
-        print('Tarefa Adicionada! ')
-    elif opcao == '2':
+    if opcao == '1':#caso a opcao escolhida seja a 1 de add tarefa 
+        titulo = input('Título da tarefa: ')#programa solicita o titulo da tarefa
+        tarefas.append({'titulo': titulo, 'concluida': False})#programa add o titulo mencionado anteriormente como uma nova tarefa, a tarefa é adicionada com false pq ainda esta em aberto
+        print('Tarefa Adicionada! ')#msg de tarefa adicionada
+    elif opcao == '2':# caso a opcao escolhida seja a 2 o programa lista as tarefas
+        if len(tarefas) == 0:# caso o tamanho da lista seja 0 o programa mostra a msg que nao possui nenhuma tarefa
+            print('Nenhuma tarefa cadastrada. ')
+        else:
+            num = 1 #declaração de variaval que sera o contador de tarefas
+            for n in tarefas: #laço de repetição para mostrar as tarefas
+                if n['concluida']:#caso a tarefa esteja concluida o programa vai marcar um [x]
+                    marca = '[x]'
+                else:
+                    marca = '[ ]'
+                print('{} - {} {}'.format(num, marca, n['titulo']))#programa mostra o numero de tarefas, seu status e o nome.
+                num += 1 #contador soma mais para listar a prox tarefa
+    elif opcao == '3':
         if len(tarefas) == 0:
             print('Nenhuma tarefa cadastrada. ')
         else:
             num = 1
             for n in tarefas:
-                print('{} - {}'.format(num, n['titulo'] ))
+                if n['concluida']:
+                    marca = '[x]'
+                else:
+                    marca = '[ ]'
+                print('{} - {} {}'.format(num, marca, n['titulo']))
                 num += 1
+
+            numero = int(input('Número da tarefa a concluir: '))
+            if numero >= 1 and numero <= len(tarefas):
+                indice = numero - 1
+                tarefas[indice]['concluida'] = True
+                print('Tarefa concluída! ')
+            else:
+                print('Número inválido. ')
         
-    elif opcao == '0':
+    elif opcao == '0':#caso a opcao escolhida seja 0 o programa da um break para para o primeiro laço de repetição
         print('Saiu')
-    else:
+        break
+    else: #caso o user escreva alguma opção que nao exista
         print('Opção inválida. ')
     
