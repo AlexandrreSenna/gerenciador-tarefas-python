@@ -26,9 +26,12 @@ while True:#laço de repetição para controle das tarefas
 
     if opcao == '1':#caso a opcao escolhida seja a 1 de add tarefa 
         titulo = input('Título da tarefa: ')#programa solicita o titulo da tarefa
-        tarefas.append({'titulo': titulo, 'concluida': False})#programa add o titulo mencionado anteriormente como uma nova tarefa, a tarefa é adicionada com false pq ainda esta em aberto
-        salvar_tarefas(tarefas)
-        print('Tarefa Adicionada! ')#msg de tarefa adicionada
+        if titulo.strip() == '':
+            print('O título não pode ficar vazio. ')
+        else:
+            tarefas.append({'titulo': titulo, 'concluida': False})#programa add o titulo mencionado anteriormente como uma nova tarefa, a tarefa é adicionada com false pq ainda esta em aberto
+            salvar_tarefas(tarefas)
+            print('Tarefa Adicionada! ')#msg de tarefa adicionada
     elif opcao == '2':# caso a opcao escolhida seja a 2 o programa lista as tarefas
         if len(tarefas) == 0: # caso o tamanho da lista seja 0 o programa mostra a msg que nao possui nenhuma tarefa
             print('Nenhuma tarefa cadastrada. ')
@@ -53,15 +56,18 @@ while True:#laço de repetição para controle das tarefas
                     marca = '[ ]'
                 print('{} - {} {}'.format(num, marca, n['titulo']))
                 num += 1
-
-            numero = int(input('Número da tarefa a concluir: '))
-            if numero >= 1 and numero <= len(tarefas):
-                indice = numero - 1
-                tarefas[indice]['concluida'] = True
-                salvar_tarefas(tarefas)
-                print('Tarefa concluída! ')
-            else:
-                print('Número inválido. ')
+            try:
+                numero = int(input('Número da tarefa a concluir: '))
+                if numero >= 1 and numero <= len(tarefas):
+                    indice = numero - 1
+                    tarefas[indice]['concluida'] = True
+                    salvar_tarefas(tarefas)
+                    print('Tarefa concluída! ')
+                else:
+                    print('Número inválido. ')
+            except ValueError:
+                print('Digite um número válido. ')
+        
     elif opcao == '4':
         if len(tarefas) == 0:
             print('Nenhuma tarefa cadastrada. ')
@@ -74,15 +80,17 @@ while True:#laço de repetição para controle das tarefas
                     marca = '[ ]'
                 print('{} - {} {}'.format(num, marca, n['titulo']))
                 num += 1
-
-            numero = int(input('Número da tarefa a remover: '))
-            if numero >= 1 and numero <= len(tarefas):
-                indice = numero - 1
-                tarefas.pop(indice)
-                salvar_tarefas(tarefas)
-                print('Tarefa removida! ')
-            else:
-                print('Número inválido. ')
+            try:
+                numero = int(input('Número da tarefa a remover: '))
+                if numero >= 1 and numero <= len(tarefas):
+                    indice = numero - 1
+                    tarefas.pop(indice)
+                    salvar_tarefas(tarefas)
+                    print('Tarefa removida! ')
+                else:
+                    print('Número inválido. ')
+            except ValueError:
+                print('Digite um número válido. ')
         
     elif opcao == '0':#caso a opcao escolhida seja 0 o programa da um break para para o primeiro laço de repetição
         print('Saiu')
