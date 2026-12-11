@@ -11,7 +11,6 @@ Programa em Python para gerenciar tarefas pelo terminal. Projeto de estudo para 
 - Salvar as tarefas em arquivo JSON (elas continuam lá quando o programa é aberto de novo)
 - Tratamento de erros: o programa não quebra com entradas inválidas
 
-   ```
 ## Exemplo de uso
 
 ```
@@ -23,10 +22,9 @@ Programa em Python para gerenciar tarefas pelo terminal. Projeto de estudo para 
 Escolha: 2
 1 - [x] Estudar Python
 2 - [ ] Fazer exercícios
+```
 
 ![Tela do programa](imagens/menu.png)
-
-```
 
 ## Tecnologias
 
@@ -37,7 +35,7 @@ Escolha: 2
 
 - Estruturas de dados: listas e dicionários
 - Laços (`while`, `for`) e condições
-- Funções e leitura/escrita de arquivos
+- Leitura e escrita de arquivos
 - Tratamento de erros com `try/except`
 - Git e GitHub, com um commit por etapa
 
