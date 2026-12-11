@@ -1,9 +1,12 @@
-tarefas = [{'titulo': 'Estudar', 'concluida': False}]#lista criada
+tarefas = [{'titulo': 'Estudar', 'concluida': False},
+           {'titulo': 'Treinar', 'concluida': False},
+           {'titulo': 'Correr',  'concluida': False}]#lista criada
 
 while True:#laço de repetição para controle das tarefas
     print('\n1 - Adicionar tarefa ') #escolha de opções
     print('2 - Listar tarefas ')
     print('3 - Concluir tarefa ')
+    print('4 - Remover tarefa ')
     print('0 - Sair')
     opcao = input('Escolha: ')#declaração da variavel opcao para seguir com o programa
 
@@ -41,6 +44,26 @@ while True:#laço de repetição para controle das tarefas
                 indice = numero - 1
                 tarefas[indice]['concluida'] = True
                 print('Tarefa concluída! ')
+            else:
+                print('Número inválido. ')
+    elif opcao == '4':
+        if len(tarefas) == 0:
+            print('Nenhuma tarefa cadastrada. ')
+        else:
+            num = 1
+            for n in tarefas:
+                if n['concluida']:
+                    marca = '[x]'
+                else:
+                    marca = '[ ]'
+                print('{} - {} {}'.format(num, marca, n['titulo']))
+                num += 1
+
+            numero = int(input('Número da tarefa a remover: '))
+            if numero >= 1 and numero <= len(tarefas):
+                indice = numero - 1
+                tarefas.pop(indice)
+                print('Tarefa removida! ')
             else:
                 print('Número inválido. ')
         
